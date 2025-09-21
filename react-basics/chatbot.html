@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"
+    />
+    <title>Chat Bot</title>
+    
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script type="text/babel">
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+
+      // Chat Input using controlled state
+      const ChatInput = ({ sendMessage }) => {
+        const [inputText, setInputText] = React.useState("");
+
+        const handleSend = () => {
+          if (inputText.trim() === "") return;
+          sendMessage(inputText);
+          setInputText(""); // clear input after sending
+        };
+
+        return (
+          <div className="chat-input__group">
+            <input
+              className="chat-input__field"
+              type="text"
+              placeholder="Type a message..."
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleSend();
+                } else if (e.key === "Escape") {
+                  setInputText("");
+                }
+              }}
+            />
+            <button onClick={handleSend} className="chat-input__button">
+              <i
+                className="fas fa-paper-plane"
+                style={{ marginRight: "5px" }}
+              ></i>
+              Send
+            </button>
+          </div>
+        );
+      };
+
+      // Chat message component
+      const ChatMessage = ({ message, sender }) => (
+        <div className={`chat-message ${sender}`}>
+          {sender === "user" ? (
+            <div className="user-icon">
+              <i className="fas fa-user"></i>
+            </div>
+          ) : sender === "bot" ? (
+            <div className="bot-icon">
+              <i className="fas fa-robot"></i>
+            </div>
+          ) : null}
+          <p>{message}</p>
+        </div>
+      );
+
+      // List of messages
+      const ChatMessages = ({ chatMessages, isLoading }) => {
+        return (
+          <>
+            {chatMessages.map((msg) => (
+              <ChatMessage
+                key={msg.id}
+                message={msg.message}
+                sender={msg.sender}
+              />
+            ))}
+
+            {isLoading && (
+              <div className="chat-message bot">
+                <div className="bot-icon">
+                  <i className="fas fa-robot"></i>
+                </div>
+                <p>Bot is typing...</p>
+              </div>
+            )}
+          </>
+        );
+      };
+
+      // Main App
+      const App = () => {
+        const [chatMessages, setChatMessages] = React.useState([]);
+        const [isLoading, setIsLoading] = React.useState(false);
+
+        const sendMessage = async (inputText) => {
+          // Add user message
+          const newChatMessages = [
+            ...chatMessages,
+            { message: inputText, sender: "user", id: crypto.randomUUID() },
+          ];
+          setChatMessages(newChatMessages);
+
+          setIsLoading(true);
+          console.log(isLoading);
+
+          // Get bot response asynchronously
+
+          try {
+            const response = await Chatbot.getResponseAsync(inputText);
+
+            setChatMessages((prevMessages) => [
+              ...prevMessages,
+              { message: response, sender: "bot", id: crypto.randomUUID() },
+            ]);
+          } catch (error) {
+            console.error("Error getting bot response:", error);
+          } finally {
+            setIsLoading(false);
+          }
+
+          console.log(isLoading);
+        };
+
+        return (
+          <div className="chat-container">
+            <ChatMessages chatMessages={chatMessages} isLoading={isLoading} />
+            <ChatInput sendMessage={sendMessage} />
+          </div>
+        );
+      };
+
+      root.render(<App />);
+    </script>
+  </body>
+</html>

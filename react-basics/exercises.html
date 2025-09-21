@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"
+    />
+    <title>Exercises</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+
+      const QuestionOne = () => {
+        const inputElement = React.useRef();
+
+        const focusInput = () => {
+          if (inputElement.current.value.trim() === "") {
+            inputElement.current.focus;
+          }
+        };
+        return (
+          <div>
+            <h1>Question 1</h1>
+            <input type="text" ref={inputElement} />
+            <button onClick={focusInput}>Login</button>
+          </div>
+        );
+      };
+
+      const QuestionTwo = () => {
+        const [count, setCount] = React.useState(0);
+        const changes = React.useRef(0);
+
+        React.useEffect(() => {
+          if (count > 0) {
+            changes.current += 1;
+          }
+        }, [count]);
+        return (
+          <div>
+            <h1>Question 2</h1>
+            <p>Count: {count}</p>
+            <p>Changes: {changes.current}</p>
+            <button onClick={() => setCount(count + 1)}>Increment</button>
+          </div>
+        );
+      };
+
+      const QuestionThree = () => {
+        const [query, setQuery] = React.useState("");
+        const timeoutRef = React.useRef(null);
+
+        function handleChange(e) {
+          setQuery(e.target.value);
+
+          if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+          }
+
+          timeoutRef.current = setTimeout(
+            () => console.log("Search API call for:", e.target.value),
+            500
+          );
+        }
+
+        return (
+          <div>
+            <h1>Question 3</h1>
+            <input value={query} onChange={handleChange} />;
+          </div>
+        );
+      };
+
+      const QuestionFour = ({ isOpen }) => {
+        const contentRef = React.useRef();
+        React.useEffect(() => {
+          if (isOpen && contentRef.current) {
+            contentRef.current.scrollTo(0, 0);
+          }
+        }, [isOpen]);
+
+        return (
+          <div
+            style={{ height: "200px", overflowY: "scroll" }}
+            ref={contentRef}
+          >
+            <h1>Question 4</h1>
+            <p>Lots of content here...</p>
+          </div>
+        );
+      };
+
+      const QuestionFive = () => {
+        return <div></div>;
+      };
+
+      const App = () => {
+        return (
+          <>
+            <QuestionOne />
+            <QuestionTwo />
+            <QuestionThree />
+            <QuestionFour />
+            <QuestionFive />
+          </>
+        );
+      };
+
+      root.render(<App />);
+    </script>
+  </body>
+</html>
