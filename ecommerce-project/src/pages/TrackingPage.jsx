@@ -1,11 +1,11 @@
 import Header from "../components/Header";
-import "./Tracking.css"
+import "./TrackingPage.css"
 
 const Tracking = () => {
   return (
     <>
       <title>Tracking</title>
-      <link rel="icon" type="image/svg+xml" href="/cart-favicon.png" />
+      <link rel="icon" type="image/svg+xml" href="/tracking-favicon.png" />
       <Header />
       <div className="tracking-page">
       <div className="order-tracking">
