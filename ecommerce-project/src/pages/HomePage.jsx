@@ -1,9 +1,11 @@
 import Header from "../components/Header";
+
 import "./HomePage.css";
 
 const HomePage = () => {
   return (
     <>
+    
       <title>Ecommerce Project</title>
       <Header/>
       <div className="home-page">
