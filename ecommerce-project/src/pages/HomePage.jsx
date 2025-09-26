@@ -3,17 +3,15 @@ import Header from "../components/Header";
 import CheckmarkIcon from "../assets/images/icons/checkmark.png";
 import "./HomePage.css";
 import { useEffect, useState } from "react";
+import { formatMoney } from "../utils/money";
 
-const HomePage = ({cart}) => {
+const HomePage = ({ cart }) => {
   const [products, setProducts] = useState([]);
-
 
   useEffect(() => {
     axios.get("/api/products").then((response) => {
       setProducts(response.data);
     });
-
-    
   }, []);
   return (
     <>
@@ -47,7 +45,7 @@ const HomePage = ({cart}) => {
                   </div>
 
                   <div className="product-price">
-                    ${(product.priceCents / 100).toFixed(2)}
+                    {formatMoney(product.priceCents)}
                   </div>
 
                   <div className="product-quantity-container">
