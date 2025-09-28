@@ -1,10 +1,10 @@
-import Header from "../components/Header";
+import Header from "../../components/Header";
 import "./OrdersPage.css";
-import BuyAgainIcon from "../assets/images/icons/buy-again.png";
+import BuyAgainIcon from "../../assets/images/icons/buy-again.png";
 import axios from "axios";
 import { useState, useEffect, Fragment } from "react";
 import dayjs from "dayjs";
-import { formatMoney } from "../utils/money";
+import { formatMoney } from "../../utils/money";
 
 const OrdersPage = ({ cart }) => {
   const [orders, setOrders] = useState([]);
@@ -46,19 +46,26 @@ const OrdersPage = ({ cart }) => {
                 </div>
 
                 <div className="order-details-grid">
-                  {order.products.map((Orderproduct) => {
+                  {order.products.map((orderProduct) => {
                     return (
-                      <Fragment key={Orderproduct.product.id}>
+                      <Fragment key={orderProduct.product.id}>
                         <div className="product-image-container">
-                          <img src={Orderproduct.product.image} />
+                          <img src={orderProduct.product.image} />
                         </div>
 
                         <div className="product-details">
-                          <div className="product-name">{Orderproduct.product.name}</div>
-                          <div className="product-delivery-date">
-                            Arriving on: {dayjs(Orderproduct.estimatedDeliveyTimeMs).format("MMMM D")}
+                          <div className="product-name">
+                            {orderProduct.product.name}
                           </div>
-                          <div className="product-quantity">Quantity: {Orderproduct.quantity}</div>
+                          <div className="product-delivery-date">
+                            Arriving on:{" "}
+                            {dayjs(orderProduct.estimatedDeliveyTimeMs).format(
+                              "MMMM D"
+                            )}
+                          </div>
+                          <div className="product-quantity">
+                            Quantity: {orderProduct.quantity}
+                          </div>
                           <button className="buy-again-button button-primary">
                             <img
                               className="buy-again-icon"
