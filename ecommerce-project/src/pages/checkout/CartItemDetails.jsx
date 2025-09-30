@@ -1,5 +1,10 @@
 import { formatMoney } from "../../utils/money";
-const CartItemDetails = ({ cartItem }) => {
+import axios from "axios";
+const CartItemDetails = ({ cartItem, loadCart }) => {
+  const delteCartItem = async () => {
+    await axios.delete(`/api/cart-items/${cartItem.productId}`);
+    await loadCart()
+  };
   return (
     <>
       <img className="product-image" src={cartItem.product.image} />
@@ -15,7 +20,12 @@ const CartItemDetails = ({ cartItem }) => {
             <span className="quantity-label">{cartItem.quantity}</span>
           </span>
           <span className="update-quantity-link link-primary">Update</span>
-          <span className="delete-quantity-link link-primary">Delete</span>
+          <span
+            className="delete-quantity-link link-primary"
+            onClick={delteCartItem}
+          >
+            Delete
+          </span>
         </div>
       </div>
     </>
