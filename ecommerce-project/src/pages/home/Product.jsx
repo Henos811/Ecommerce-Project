@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import axios from "axios";
 import { formatMoney } from "../../utils/money";
 import { useState } from "react";
@@ -19,7 +18,7 @@ const Product = ({ product, loadCart }) => {
   const selectQuantity = (event) => {
     setQuantity(Number(event.target.value));
   };
-  
+
   return (
     <div className="product-container">
       <div className="product-image-container">

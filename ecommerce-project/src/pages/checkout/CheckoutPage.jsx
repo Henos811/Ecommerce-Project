@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import OrderSummary from "./OrderSummary";
 import PaymentSummary from "./PaymentSummary";
 
-const CheckoutPage = ({ cart }) => {
+const CheckoutPage = ({ cart, loadCart }) => {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -21,19 +21,23 @@ const CheckoutPage = ({ cart }) => {
       setPaymentSummary(response.data);
     };
 
-    fetchCheckOutData()
-  }, []);
+    fetchCheckOutData();
+  }, [cart]);
 
   return (
     <>
       <title>Checkout</title>
       <link rel="icon" type="image/svg+xml" href="/tracking-favicon.png" />
-      <CheckoutHeader cart={cart}/>
+      <CheckoutHeader cart={cart} />
       <div className="checkout-page">
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary deliveryOptions={deliveryOptions} cart={cart} />
+          <OrderSummary
+            deliveryOptions={deliveryOptions}
+            cart={cart}
+            loadCart={loadCart}
+          />
 
           <PaymentSummary paymentSummary={paymentSummary} />
         </div>
