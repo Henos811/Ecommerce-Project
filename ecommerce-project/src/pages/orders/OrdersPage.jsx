@@ -3,9 +3,10 @@ import OrdersGrid from "./OrdersGrid";
 import "./OrdersPage.css";
 
 import axios from "axios";
+window.axios = axios;
 import { useState, useEffect } from "react";
 
-const OrdersPage = ({ cart }) => {
+const OrdersPage = ({ cart, loadCart }) => {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ const OrdersPage = ({ cart }) => {
       <Header cart={cart} />
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
-        <OrdersGrid orders={orders} />
+        <OrdersGrid orders={orders} loadCart={loadCart} />
       </div>
     </>
   );

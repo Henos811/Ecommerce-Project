@@ -5,14 +5,22 @@ import CheckmarkIcon from "../../assets/images/icons/checkmark.png";
 
 const Product = ({ product, loadCart }) => {
   const [quantity, setQuantity] = useState(1);
+  const [isAdded, setisAdded] = useState(false);
+
+  function displayAddedMessage() {
+    setisAdded(true);
+    setTimeout(() => {
+      setisAdded(false);
+    }, 2000);
+  }
 
   const addToCart = async () => {
     await axios.post("/api/cart-items", {
       productId: product.id,
       quantity,
     });
-
     await loadCart();
+    displayAddedMessage();
   };
 
   const selectQuantity = (event) => {
@@ -56,7 +64,7 @@ const Product = ({ product, loadCart }) => {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div className="added-to-cart" style={{ opacity: isAdded ? 1 : 0 }}>
         <img src={CheckmarkIcon} />
         Added
       </div>
